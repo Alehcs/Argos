@@ -98,6 +98,7 @@ public sealed class EngineApp : ApplicationContext
             // A settings window that closed while a hotkey box had focus never said typing ended.
             if (_hotkeys.Suspended && !ForegroundApp.IsArgos())
                 _hotkeys.Resume();
+            _hotkeys.RetryPending(); // a key another app held for a moment (at startup, say) is taken once free
             if (_saveWatch.Tick(DateTime.UtcNow) is { } never)
                 NotSaved(never);
             if (UpdateRules.ShouldCheck(_settings.General.CheckUpdates && _updates.Available, _bufferActiveSince, _updates.LastCheck, DateTime.UtcNow))
